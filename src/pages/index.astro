@@ -9,16 +9,21 @@ const umkmList = [
     name: "UMKM A",
     description: `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
           eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo.`,
+          minim veniam.`,
     image: "/assets/umkm-a.jpg",
   },
   {
     name: "UMKM B",
     description: `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
           eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo.`,
+          minim veniam.`,
+    image: "/assets/astro.svg",
+  },
+  {
+    name: "UMKM B",
+    description: `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam.`,
     image: "/assets/astro.svg",
   },
 ];
@@ -83,7 +88,7 @@ function next() {
     </div>
   </section>
 
-  <section style="background: #fff; padding: 3rem 0;">
+  <section style="background: #fff; padding: 3rem 0 0 0;">
     <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
       <div style="font-size: 1.1rem; color: #8A8A8A;">
         Mitra Desa KKNT-Literasi BOGORKAB45
@@ -92,24 +97,26 @@ function next() {
         Desa Cimanggu 2
       </h2>
       <p
-        style="margin-bottom: 1.5rem; max-width: 720px; color: #444; font-size: 1.1rem; margin-left: auto; margin-right: auto;"
+        style="margin-bottom: 1rem; max-width: 720px; color: #444; font-size: 1.1rem; margin-left: auto; margin-right: auto;"
       >
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
         tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
         veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
         commodo.
       </p>
-      <div style="display: flex; gap: 1rem; justify-content: center;">
+      <div
+        style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 0;"
+      >
         <a href="#kontak" class="button">Kontak Desa</a>
         <a href="#lokasi" class="button button-outline">Lokasi Desa</a>
       </div>
-      <div style="margin-top: 1rem;">
-        <img
-          src="src/assets/landing-page/sec-desa-cimanggu2.png"
-          alt="Kantor Desa Cimanggu 2"
-          style="display: block; width: 100%; max-width: 900px; margin-left: auto; margin-right: auto; height: auto;"
-        />
-      </div>
+    </div>
+    <div style="margin-top: -1em;">
+      <img
+        src="src/assets/landing-page/sec-desa-cimanggu2.png"
+        alt="Kantor Desa Cimanggu 2"
+        style="display: block; width: 100%; height: auto;"
+      />
     </div>
   </section>
 
@@ -199,11 +206,11 @@ function next() {
 <style>
   .hero-section {
     background: #fff6ed;
-    padding: 3rem 0;
+    padding: 0 0 0 0;
   }
   .hero-container {
-    max-width: 100%;
-    min-height: px;
+    max-width: 90%;
+    min-height: 600px;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -225,7 +232,7 @@ function next() {
     margin-bottom: 0.5rem;
   }
   .hero-title {
-    font-size: 5rem;
+    font-size: 4rem;
     color: #d97706;
     margin: 0;
     font-family: "Rubik", Arial, sans-serif;
@@ -234,7 +241,6 @@ function next() {
   .hero-sub {
     font-size: 1.2rem;
     font-weight: 500;
-    margin-bottom: 1rem;
   }
   .hero-desc {
     margin-bottom: 1.5rem;
@@ -363,7 +369,7 @@ function next() {
     background: #fff;
     border: 2px solid #ffe7c2;
     border-radius: 14px;
-    padding: 1.2rem 1.1rem 1.1rem 1.1rem;
+    padding: 1rem 2rem;
     text-align: left;
     min-height: 170px;
     box-shadow: 0 2px 8px #0001;
