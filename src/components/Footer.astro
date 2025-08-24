@@ -1,0 +1,168 @@
+<footer class="footer">
+  <div class="footer__container">
+    <div class="footer__brand">
+      <h1>Pelita Angan</h1>
+      <div class="footer__subtitle">KKN-T Literasi IPB University 2025</div>
+      <div class="footer__desc">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, se enim ad
+        minim veniam, quis
+      </div>
+      <div class="footer__supported">
+        <span class="footer__supported-label">Supported by:</span>
+        <div class="footer__supported-logos">
+          <img src="/assets/logo1.png" alt="Logo 1" />
+          <img src="/assets/logo2.png" alt="Logo 2" />
+          <img src="/assets/logo3.png" alt="Logo 3" />
+          <img src="/assets/logo4.png" alt="Logo 4" />
+        </div>
+      </div>
+    </div>
+    <div class="footer__links">
+      <div>
+        <div class="footer__heading">Profil</div>
+        <a href="#profil-desa">Profil Desa</a>
+        <a href="#lokasi-geografis">Lokasi Geografis</a>
+        <a href="#perangkat-utama">Perangkat Utama</a>
+        <a href="#perangkat-utama">Perangkat Utama</a>
+      </div>
+      <div>
+        <div class="footer__heading">Angan Digital</div>
+        <a href="#profil-umkm">Profil UMKM Desa</a>
+        <a href="#kknt-literasi">KKN-T Literasi IPB</a>
+        <a href="#simulasi-hpp">Simulasi HPP</a>
+        <a href="#dokumentasi">Dokumentasi</a>
+      </div>
+      <div>
+        <div class="footer__heading">Program KKN</div>
+        <a href="#program-literasi">Program Literasi</a>
+        <a href="#program-non-literasi">Program Non-Literasi</a>
+        <a href="#luaran-program">Luaran Program</a>
+        <a href="#publikasi-program">Publikasi Program</a>
+      </div>
+      <div>
+        <div class="footer__heading">Profil Tim</div>
+        <div class="footer__tags">
+          Pengabdian Masyarakat &bull; Literasi &bull; Digitalisasi
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: #fdf7ec;
+    border-top: 2px solid #e5e5e5;
+    padding: 3rem 0 2rem 0;
+    font-family: "Manrope", Arial, sans-serif;
+    color: #222;
+  }
+  .footer__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 1.5rem;
+  }
+  .footer__brand {
+    flex: 1 1 320px;
+    min-width: 260px;
+  }
+  .footer__brand h1 {
+    font-family: "Rubik", Arial, sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem 0;
+  }
+  .footer__subtitle {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .footer__desc {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    color: #444;
+  }
+  .footer__supported {
+    margin-top: 1rem;
+  }
+  .footer__supported-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-right: 0.5rem;
+  }
+  .footer__supported-logos {
+    display: flex;
+    gap: 0.7rem;
+    margin-top: 0.3rem;
+  }
+  .footer__supported-logos img {
+    height: 28px;
+    width: auto;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 4px;
+    padding: 2px 4px;
+    border: 1px solid #eee;
+  }
+  .footer__links {
+    display: flex;
+    flex: 2 1 500px;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    min-width: 260px;
+  }
+  .footer__heading {
+    font-family: "Rubik", Arial, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+    color: #111;
+  }
+  .footer__links a {
+    display: block;
+    color: #222;
+    text-decoration: none;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .footer__links a:hover {
+    color: #d97706;
+  }
+  .footer__tags {
+    font-size: 1rem;
+    color: #444;
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 900px) {
+    .footer__container {
+      flex-direction: column;
+      gap: 2rem;
+      align-items: stretch;
+    }
+    .footer__links {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+  }
+  @media (max-width: 600px) {
+    .footer {
+      padding: 2rem 0 1rem 0;
+    }
+    .footer__brand h1 {
+      font-size: 1.5rem;
+    }
+    .footer__container {
+      padding: 0 0.5rem;
+    }
+    .footer__links {
+      gap: 1rem;
+    }
+  }
+</style>

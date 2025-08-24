@@ -1,0 +1,134 @@
+<nav class="navbar">
+  <div class="navbar__container">
+    <div class="page-image">
+      <a href="/">
+        <img src="/favicon.svg" alt="Pelita Angan" class="page-image-icon" />
+      </a>
+      <a href="/" class="navbar__brand">Pelita Angan</a>
+    </div>
+
+    <ul class="navbar__links">
+      <li class="nav-item">
+        <a href="#profil-desa">Profil Desa</a>
+        <div class="dropdown">
+          <a href="#sejarah-desa">Sejarah Desa</a>
+          <a href="#visi-misi">Visi & Misi</a>
+          <a href="#struktur-pemerintahan">Struktur Pemerintahan</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#profil-umkm">Profil UMKM</a>
+        <div class="dropdown">
+          <a href="#sejarah-desa">Sejarah Desa</a>
+          <a href="#visi-misi">Visi & Misi</a>
+          <a href="#struktur-pemerintahan">Struktur Pemerintahan</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#program-kerja">Program Kerja</a>
+        <div class="dropdown">
+          <a href="#sejarah-desa">Sejarah Desa</a>
+          <a href="#visi-misi">Visi & Misi</a>
+          <a href="#struktur-pemerintahan">Struktur Pemerintahan</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="#angan-digital">Angan Digital</a>
+        <div class="dropdown">
+          <a href="#sejarah-desa">Sejarah Desa</a>
+          <a href="#visi-misi">Visi & Misi</a>
+          <a href="#struktur-pemerintahan">Struktur Pemerintahan</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .navbar {
+    width: 100%;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    position: fixed;
+    top: 0;
+    z-index: 9999;
+  }
+  .navbar__container {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+  }
+  .navbar__brand {
+    font-family: "Rubik", Arial, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .navbar__links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .navbar__links a {
+    font-family: "Manrope", Arial, sans-serif;
+    font-size: 1.1rem;
+    color: #222;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+    padding: 0.5rem 0;
+  }
+  .navbar__links > .nav-item > a:hover {
+    color: #d97706;
+  }
+
+  .page-image {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .page-image-icon {
+    height: 30px;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0;
+    min-width: 200px;
+    z-index: 1000;
+  }
+
+  .nav-item:hover .dropdown {
+    display: block;
+  }
+
+  .dropdown a {
+    color: #333;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    display: block;
+    font-size: 1rem;
+  }
+
+  .dropdown a:hover {
+    background-color: #f5f5f5;
+    color: #d97706;
+  }
+</style>

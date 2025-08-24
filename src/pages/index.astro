@@ -1,11 +1,675 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Mock UMKM data (replace with fetch logic later)
+const umkmList = [
+  {
+    name: "UMKM A",
+    description: `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip ex ea commodo.`,
+    image: "/assets/umkm-a.jpg",
+  },
+  {
+    name: "UMKM B",
+    description: `Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip ex ea commodo.`,
+    image: "/assets/astro.svg",
+  },
+];
+
+const programKerjaList = [
+  {
+    title: "Pelita Angan",
+    subtitle: "Peningkatan Literasi Aksi Nyata Gali Potensi",
+    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua",
+    image: "/assets/program-kerja-1.jpg",
+  },
+  {
+    title: "Pelita Angan",
+    subtitle: "Peningkatan Literasi Aksi Nyata Gali Potensi",
+    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua",
+    image: "/assets/program-kerja-2.jpg",
+  },
+  {
+    title: "Pelita Angan",
+    subtitle: "Peningkatan Literasi Aksi Nyata Gali Potensi",
+    desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua",
+    image: "/assets/program-kerja-2.jpg",
+  },
+  // Add more cards as needed
+];
+let current = 0;
+function prev() {
+  current = (current - 1 + programKerjaList.length) % programKerjaList.length;
+}
+function next() {
+  current = (current + 1) % programKerjaList.length;
+}
 ---
 
 <Layout>
-	<Welcome />
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-meta">
+          Pengabdian Masyarakat • Literasi • Digitalisasi
+        </div>
+        <h1 class="hero-title">Pelita Angan</h1>
+        <div class="hero-sub">KKN-T Literasi IPB University 2025</div>
+        <p class="hero-desc">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip ex ea commodo.
+        </p>
+        <div class="hero-actions">
+          <a href="#kontak" class="button button-outline">Kontak Desa</a>
+          <a href="#lokasi" class="button button-outline">Lokasi Desa</a>
+        </div>
+      </div>
+      <div class="hero-image-wrapper">
+        <img
+          src="src/assets/landing-page/sec-hero.png"
+          alt="Pelita Angan"
+          class="hero-image"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #fff; padding: 3rem 0;">
+    <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+      <div style="font-size: 1.1rem; color: #8A8A8A;">
+        Mitra Desa KKNT-Literasi BOGORKAB45
+      </div>
+      <h2 style="font-size: 4rem; color: #D97706; margin: 0 0 1rem 0;">
+        Desa Cimanggu 2
+      </h2>
+      <p
+        style="margin-bottom: 1.5rem; max-width: 720px; color: #444; font-size: 1.1rem; margin-left: auto; margin-right: auto;"
+      >
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+        commodo.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="#kontak" class="button">Kontak Desa</a>
+        <a href="#lokasi" class="button button-outline">Lokasi Desa</a>
+      </div>
+      <div style="margin-top: 1rem;">
+        <img
+          src="src/assets/landing-page/sec-desa-cimanggu2.png"
+          alt="Kantor Desa Cimanggu 2"
+          style="display: block; width: 100%; max-width: 900px; margin-left: auto; margin-right: auto; height: auto;"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="umkm-section">
+    <div class="umkm-bg-left"></div>
+    <div class="umkm-bg-right"></div>
+    <div class="umkm-bg-corner-left"></div>
+    <div class="umkm-bg-corner-right"></div>
+    <div class="umkm-container">
+      <div class="umkm-meta">
+        Pengabdian Masyarakat &bull; Literasi &bull; Digitalisasi
+      </div>
+      <h2 class="umkm-title">UMKM Desa</h2>
+      <p class="umkm-desc">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
+        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
+        commodo
+      </p>
+      <div class="umkm-grid">
+        {
+          umkmList.map((umkm) => (
+            <div class="umkm-card">
+              <div class="umkm-card-title">{umkm.name}</div>
+              <div class="umkm-card-sub">
+                Peningkatan Literasi Aksi Nyata Gali Potensi
+              </div>
+              <div class="umkm-card-desc">{umkm.description}</div>
+            </div>
+          ))
+        }
+      </div>
+      <div style="margin-top: 2.5rem;">
+        <a href="#" class="button button-outlined">Jelajahi lebih lanjut &gt;</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="program-kerja-section">
+    <div class="program-kerja-bg-left"></div>
+    <div class="program-kerja-bg-right"></div>
+    <div class="program-kerja-container">
+      <div class="program-kerja-slider">
+        <button
+          class="slider-arrow left"
+          aria-label="Sebelumnya"
+          onclick="prev()">&lt;</button
+        >
+        <div class="slider-cards">
+          {
+            programKerjaList.slice(current, current + 2).map((item) => (
+              <div class="slider-card">
+                <div class="slider-card-content">
+                  <div class="slider-card-title">{item.title}</div>
+                  <div class="slider-card-sub">{item.subtitle}</div>
+                  <div class="slider-card-desc">{item.desc}</div>
+                </div>
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  class="slider-card-img"
+                />
+              </div>
+            ))
+          }
+        </div>
+        <button
+          class="slider-arrow right"
+          aria-label="Selanjutnya"
+          onclick="next()">&gt;</button
+        >
+      </div>
+      <div class="program-kerja-info">
+        <h2 class="program-kerja-title">Program<br />Kerja</h2>
+        <p class="program-kerja-desc">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis
+        </p>
+        <a href="#" class="program-kerja-cta">Lihat Selengkapnya &gt;</a>
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .hero-section {
+    background: #fff6ed;
+    padding: 3rem 0;
+  }
+  .hero-container {
+    max-width: 100%;
+    min-height: px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .hero-content {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0 11.25rem;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .hero-meta {
+    font-size: 0.9rem;
+    color: #8a8a8a;
+    margin-bottom: 0.5rem;
+  }
+  .hero-title {
+    font-size: 5rem;
+    color: #d97706;
+    margin: 0;
+    font-family: "Rubik", Arial, sans-serif;
+    font-weight: 700;
+  }
+  .hero-sub {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .hero-desc {
+    margin-bottom: 1.5rem;
+    font-size: 1.08rem;
+    color: #222;
+    max-width: 38rem;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .hero-image-wrapper {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+    height: 100%;
+  }
+  .hero-image {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 1rem;
+    object-fit: cover;
+    margin: 0;
+  }
+  @media (max-width: 900px) {
+    .hero-container {
+      flex-direction: column;
+      align-items: stretch;
+      min-height: unset;
+      gap: 2rem;
+    }
+    .hero-image-wrapper {
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    .hero-image {
+      max-width: 100%;
+    }
+    .hero-content {
+      align-items: flex-start;
+    }
+  }
+  @media (max-width: 600px) {
+    .hero-title {
+      font-size: 2rem;
+    }
+    .hero-section {
+      padding: 1.5rem 0;
+    }
+    .hero-desc {
+      font-size: 0.98rem;
+    }
+    .hero-actions {
+      gap: 0.7rem;
+    }
+  }
+
+  .button {
+    background: #fff;
+    color: #d97706;
+    border: 2px solid #d97706;
+    padding: 0.5rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .button:hover {
+    background: #d97706;
+    color: #fff;
+  }
+  .button-outline {
+    background: transparent;
+    color: #d97706;
+    border: 2px solid #d97706;
+  }
+
+  .umkm-section {
+    background: #fff6ed;
+    position: relative;
+    padding: 4.5rem 0 5rem 0;
+  }
+  .umkm-container {
+    max-width: 950px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .umkm-meta {
+    color: #8a8a8a;
+    font-size: 1.05rem;
+    margin-bottom: 0.7rem;
+    font-family: "Manrope", Arial, sans-serif;
+  }
+  .umkm-title {
+    font-family: "Rubik", Arial, sans-serif;
+    font-size: 3.5rem;
+    color: #d97706;
+    margin: 0 0 1.2rem 0;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .umkm-desc {
+    font-size: 1.15rem;
+    color: #444;
+    margin-bottom: 2.5rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    font-family: "Manrope", Arial, sans-serif;
+  }
+  .umkm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .umkm-card {
+    background: #fff;
+    border: 2px solid #ffe7c2;
+    border-radius: 14px;
+    padding: 1.2rem 1.1rem 1.1rem 1.1rem;
+    text-align: left;
+    min-height: 170px;
+    box-shadow: 0 2px 8px #0001;
+    transition:
+      box-shadow 0.2s,
+      border 0.2s;
+  }
+  .umkm-card:hover {
+    border-color: #ffd08a;
+    box-shadow: 0 4px 16px #0002;
+  }
+  .umkm-card-title {
+    font-family: "Rubik", Arial, sans-serif;
+    font-size: 1.15rem;
+    color: #d97706;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .umkm-card-sub {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 0.5rem;
+    font-family: "Manrope", Arial, sans-serif;
+  }
+  .umkm-card-desc {
+    font-size: 0.97rem;
+    color: #444;
+    font-family: "Manrope", Arial, sans-serif;
+  }
+  .umkm-cta {
+    display: inline-block;
+    background: #fff;
+    color: #222;
+    border: 2px solid #222;
+    border-radius: 999px;
+    padding: 0.6rem 2.1rem;
+    font-size: 1.1rem;
+    font-family: "Manrope", Arial, sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: 0 2px 8px #0001;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border 0.2s;
+  }
+  .umkm-cta:hover {
+    background: #d97706;
+    color: #fff;
+    border-color: #d97706;
+  }
+  /* Decorative shapes (replace bg images as needed) */
+  .umkm-bg-left,
+  .umkm-bg-right {
+    position: absolute;
+    top: 0;
+    width: 160px;
+    height: 220px;
+    background: url("/assets/star-yellow.svg") no-repeat center/contain;
+    z-index: 1;
+    opacity: 0.9;
+  }
+  .umkm-bg-left {
+    left: -60px;
+  }
+  .umkm-bg-right {
+    right: -60px;
+  }
+  .umkm-bg-corner-left,
+  .umkm-bg-corner-right {
+    position: absolute;
+    bottom: -40px;
+    width: 180px;
+    height: 140px;
+    background: url("/assets/star-purple.svg") no-repeat center/contain;
+    z-index: 1;
+    opacity: 0.8;
+  }
+  .umkm-bg-corner-left {
+    left: -70px;
+    transform: rotate(-15deg);
+  }
+  .umkm-bg-corner-right {
+    right: -70px;
+    transform: rotate(12deg);
+  }
+
+  .program-kerja-section {
+    background: linear-gradient(90deg, #6c1eb1 0%, #7b2ff2 100%);
+    position: relative;
+    padding: 3.5rem 0 3.5rem 0;
+    color: #fff;
+  }
+  .program-kerja-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    position: relative;
+    z-index: 2;
+  }
+  .program-kerja-slider {
+    flex: 1.2;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .slider-arrow {
+    background: #fff;
+    color: #6c1eb1;
+    border: none;
+    border-radius: 50%;
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #0002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .slider-arrow:hover {
+    background: #d97706;
+    color: #fff;
+  }
+  .slider-cards {
+    display: flex;
+    gap: 1.2rem;
+    min-width: 0;
+  }
+  .slider-card {
+    background: #fff;
+    color: #222;
+    border-radius: 18px;
+    box-shadow: 0 2px 12px #0002;
+    width: 240px;
+    min-width: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .slider-card-content {
+    padding: 1.1rem 1.1rem 0.5rem 1.1rem;
+  }
+  .slider-card-title {
+    font-family: "Rubik", Arial, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .slider-card-sub {
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .slider-card-desc {
+    font-size: 0.97rem;
+    color: #444;
+  }
+  .slider-card-img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    margin-top: 0.7rem;
+  }
+  .program-kerja-info {
+    flex: 1;
+    margin-left: 2.5rem;
+  }
+  .program-kerja-title {
+    font-family: "Rubik", Arial, sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin: 0 0 1.2rem 0;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .program-kerja-desc {
+    font-size: 1.15rem;
+    color: #fff;
+    margin-bottom: 2.2rem;
+    max-width: 400px;
+  }
+  .program-kerja-cta {
+    display: inline-block;
+    background: transparent;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    padding: 0.6rem 2.1rem;
+    font-size: 1.1rem;
+    font-family: "Manrope", Arial, sans-serif;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      background 0.2s,
+      color 0.2s,
+      border 0.2s;
+  }
+  .program-kerja-cta:hover {
+    background: #fff;
+    color: #6c1eb1;
+    border-color: #fff;
+  }
+  .program-kerja-bg-left,
+  .program-kerja-bg-right {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .program-kerja-bg-left {
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 220px;
+    background: url("/assets/program-kerja-bg-left.svg") no-repeat
+      center/contain;
+  }
+  .program-kerja-bg-right {
+    right: 0;
+    bottom: 0;
+    width: 220px;
+    height: 120px;
+    background: url("/assets/program-kerja-bg-right.svg") no-repeat
+      center/contain;
+  }
+
+  @media (max-width: 900px) {
+    .umkm-title {
+      font-size: 2.3rem;
+    }
+    .umkm-container {
+      max-width: 98vw;
+    }
+    .umkm-bg-left,
+    .umkm-bg-right {
+      width: 90px;
+      height: 120px;
+    }
+    .umkm-bg-corner-left,
+    .umkm-bg-corner-right {
+      width: 100px;
+      height: 70px;
+    }
+  }
+  @media (max-width: 600px) {
+    .umkm-section {
+      padding: 2.2rem 0 2.5rem 0;
+    }
+    .umkm-title {
+      font-size: 1.5rem;
+    }
+    .umkm-meta {
+      font-size: 0.95rem;
+    }
+    .umkm-desc {
+      font-size: 0.98rem;
+    }
+    .umkm-grid {
+      gap: 0.7rem;
+    }
+    .umkm-card {
+      padding: 0.8rem 0.7rem 0.7rem 0.7rem;
+      min-height: 120px;
+    }
+    .umkm-bg-left,
+    .umkm-bg-right {
+      width: 60px;
+      height: 70px;
+    }
+    .umkm-bg-corner-left,
+    .umkm-bg-corner-right {
+      width: 60px;
+      height: 40px;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    .program-kerja-container {
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    .program-kerja-info {
+      margin-left: 0;
+      text-align: center;
+    }
+    .program-kerja-title {
+      font-size: 2.2rem;
+    }
+  }
+  @media (max-width: 600px) {
+    .slider-card {
+      width: 90vw;
+      min-width: 0;
+    }
+    .program-kerja-title {
+      font-size: 1.3rem;
+    }
+  }
+</style>
